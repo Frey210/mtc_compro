@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Cable, Menu, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { contactWhatsApp } from './contact';
 
 const links = [
@@ -92,33 +92,6 @@ export function Consultation() {
           </div>
         </div>
       )}
-    </div>
-  );
-}
-
-const spotViews = [
-  { label: 'Perangkat', image: '/aquanotes-spot.webp', alt: 'Tampilan depan perangkat genggam Aquanotes SPOT', detail: 'Perangkat genggam untuk pengukuran berkala antar kolam.' },
-  { label: 'Probe & kabel', image: '/aquanotes-probes.webp', alt: 'Probe dan kabel sensor Aquanotes', detail: 'Probe dipilih sesuai parameter yang ingin diukur.' },
-];
-
-export function SpotDetails() {
-  const [selected, setSelected] = useState(0);
-  const view = spotViews[selected];
-
-  return (
-    <div className="spot-preview">
-      <figure className="product-stage spot">
-        <img className="spot-image" key={view.image} src={view.image} alt={view.alt} loading="lazy" />
-        <figcaption className="spot-caption" aria-live="polite">{view.detail}</figcaption>
-      </figure>
-      <div className="spot-options" role="group" aria-label="Detail Aquanotes SPOT">
-        {spotViews.map(({ label }, index) => (
-          <button type="button" key={label} aria-pressed={selected === index} onClick={() => setSelected(index)}>
-            {index === 1 && <Cable size={17} aria-hidden="true" />}
-            {label}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }

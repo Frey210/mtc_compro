@@ -1,5 +1,5 @@
-import { Activity, ArrowDown, ArrowRight, ArrowUpRight, Check, Download, Droplets, FlaskConical, Radio, Smartphone, TestTubeDiagonal, Thermometer, Waves, Wind } from 'lucide-react';
-import { SiteNavigation, Consultation, SpotDetails } from './interactive';
+import { Activity, ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Download, Droplets, FlaskConical, Radio, Smartphone, TestTubeDiagonal, Thermometer, Waves, Wind } from 'lucide-react';
+import { SiteNavigation, Consultation } from './interactive';
 import { ProfileFilm } from './profile-film';
 import { HeroSlideshow } from './hero-slideshow';
 import { contactWhatsApp } from './contact';
@@ -7,6 +7,7 @@ import { contactWhatsApp } from './contact';
 const modes = [
   {
     name: 'Aquanotes SPOT', purpose: 'Cek berkala, pindah antar kolam.',
+    image: '/aquanotes-spot.webp', alt: 'Perangkat genggam Aquanotes SPOT',
     body: 'Perangkat portabel untuk pembudidaya multi-kolam dan survei lapangan.',
     points: ['Satu perangkat untuk beberapa kolam', 'Tag RFID untuk identitas kolam', 'Rekap pengukuran ke ponsel'],
     price: 'Rp9,5 juta', id: 'spot',
@@ -100,28 +101,35 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section wrap" id="produk">
-          <div className="section-header">
-            <h2>Dua cara memantau kualitas air.</h2>
-            <p>Pilih pengukuran portabel untuk berpindah kolam atau pasang sistem untuk melihat perubahan kualitas air sepanjang hari.</p>
+        <section className="products-section" id="produk" aria-labelledby="products-heading">
+          <div className="section wrap">
+            <div className="section-header">
+              <h2 id="products-heading">Dua cara memantau kualitas air.</h2>
+              <p>Pilih pengukuran portabel untuk berpindah kolam atau pasang sistem untuk melihat perubahan kualitas air sepanjang hari.</p>
+            </div>
+            <div className="product-grid">
+              {modes.map(mode => (
+                <article className="product" id={mode.id} key={mode.id}>
+                  <figure className="product-stage"><img src={mode.image} alt={mode.alt} loading="lazy" /></figure>
+                  <div className="product-details">
+                    <h3>{mode.name}</h3>
+                    <p className="product-purpose">{mode.purpose}</p>
+                    <p>{mode.body}</p>
+                    <ul className="check-list">{mode.points.map(point => <li key={point}><Check size={16} aria-hidden="true" /> {point}</li>)}</ul>
+                    {mode.id === 'spot' && (
+                      <details className="product-probes">
+                        <summary>Probe &amp; kabel <ChevronDown size={17} aria-hidden="true" /></summary>
+                        <img src="/aquanotes-probes.webp" alt="Probe dan kabel sensor Aquanotes" loading="lazy" />
+                        <p>Probe dipilih sesuai parameter yang ingin diukur.</p>
+                      </details>
+                    )}
+                    <a className="button outline product-price" href="#paket">Lihat harga dan skema <ArrowRight size={17} aria-hidden="true" /></a>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <a className="button outline brochure" href="/brosur-aquanotes.pdf" download><Download size={18} aria-hidden="true" /> Unduh brosur Aquanotes (PDF)</a>
           </div>
-          <div className="product-grid">
-            {modes.map(mode => (
-              <article className="product" id={mode.id} key={mode.id}>
-                {mode.id === 'spot' ? <SpotDetails /> : (
-                  <figure className="product-stage continuous"><img src={mode.image} alt={mode.alt} loading="lazy" /></figure>
-                )}
-                <div className="product-details">
-                  <h3>{mode.name}</h3>
-                  <p className="product-purpose">{mode.purpose}</p>
-                  <p>{mode.body}</p>
-                  <ul className="check-list">{mode.points.map(point => <li key={point}><Check size={17} aria-hidden="true" /> {point}</li>)}</ul>
-                  <a className="text-link" href="#paket">Lihat harga dan skema <ArrowRight size={17} /></a>
-                </div>
-              </article>
-            ))}
-          </div>
-          <a className="button outline brochure" href="/brosur-aquanotes.pdf" download><Download size={18} aria-hidden="true" /> Unduh brosur Aquanotes (PDF)</a>
         </section>
 
         <section className="water-section" id="parameter" aria-labelledby="parameter-heading">

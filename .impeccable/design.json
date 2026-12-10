@@ -1,0 +1,36 @@
+{
+    "schemaVersion":  2,
+    "generatedAt":  "2026-12-10T20:55:42.4050387+08:00",
+    "title":  "Desain PT Media Teknologi Celebes / Aerasea",
+    "extensions":  {
+                       "breakpoints":  [
+                                           {
+                                               "value":  "600px",
+                                               "name":  "Ponsel"
+                                           },
+                                           {
+                                               "value":  "820px",
+                                               "name":  "Tablet"
+                                           }
+                                       ]
+                   },
+    "components":  [
+                       {
+                           "name":  "Tombol utama",
+                           "kind":  "button",
+                           "refersTo":  "button-primary",
+                           "description":  "Aksi utama menuju produk atau konsultasi.",
+                           "html":  "\u003ca class=\"primary\" href=\"#produk\"\u003eJelajahi Aquanotes\u003c/a\u003e",
+                           "css":  ".primary { box-sizing: border-box; min-height: 50px; display: inline-flex; align-items: center; padding: 9px 19px; font: 800 14px \"Plus Jakarta Sans\", sans-serif; text-decoration: none; color: #fff; background: #064bc3; border-radius: 11px; } .primary:hover { background: #08328d; } .primary:focus-visible { outline: 3px solid #064bc3; outline-offset: 4px; }"
+                       }
+                   ],
+    "narrative":  {
+                      "keyCharacteristics":  [
+                                                 "Warna dari brosur Aquanotes",
+                                                 "Foto lapangan dan perangkat",
+                                                 "Konsultasi di halaman"
+                                             ],
+                      "northStar":  "Pemantauan air di lapangan",
+                      "overview":  "Beri pengunjung bukti penggunaan Aquanotes dan cara memilih sistem yang sesuai dengan rutinitas budidaya mereka."
+                  }
+}

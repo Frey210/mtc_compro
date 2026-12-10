@@ -1,50 +1,177 @@
-'use client';
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Download, Droplets, MapPin, Radio, Smartphone } from 'lucide-react';
+import { SiteNavigation, Consultation, ProfileFilm, SpotDetails } from './interactive';
+import { contactWhatsApp } from './contact';
 
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, Check, ChevronRight, Droplets, MapPin, Menu, Minus, Plus, Radio, ShieldCheck, Waves, X } from 'lucide-react';
-
-const phone = '6285179608280';
-const wa = `https://wa.me/${phone}?text=${encodeURIComponent('Halo Aerasea, saya ingin berkonsultasi tentang Aquanotes.')}`;
-const parameters = ['pH', 'DO', 'Suhu', 'Salinitas', 'EC/TDS', 'Amonia'];
-const packages = [
-  { name: 'Aquanotes SPOT', price: 'Mulai Rp7,5 juta', unit: '/unit', body: 'Satu perangkat portable untuk multi kolam. Cocok untuk cek berkala dan survey lapangan.', points: ['Pengukuran portable', 'RFID/tag identitas kolam', 'Rekap data ke smartphone'], tone: 'light' },
-  { name: 'Aquanotes Continuous', price: 'Mulai Rp12 juta', unit: '/unit', body: 'Monitoring real-time 24/7 untuk keputusan lebih cepat pada sistem budidaya yang intensif.', points: ['Sensor industrial grade', 'Dashboard & analitik', 'Dukungan keputusan aksi'], tone: 'dark' },
-  { name: 'Sewa & Grow Together', price: 'Mulai Rp350 ribu', unit: '/hari', body: 'Mulai dari sewa harian, mingguan, bulanan, hingga proyek bersama yang disesuaikan.', points: ['Mingguan mulai Rp1,25 juta', 'Bulanan mulai Rp4,5 juta', 'Custom / Enterprise'], tone: 'gold' },
+const modes = [
+  {
+    name: 'Aquanotes SPOT', purpose: 'Cek berkala, pindah antar kolam.',
+    body: 'Perangkat portabel untuk pembudidaya multi-kolam dan survei lapangan.',
+    points: ['Satu perangkat untuk beberapa kolam', 'Tag RFID untuk identitas kolam', 'Rekap pengukuran ke ponsel'],
+    price: 'Rp9,5 juta', id: 'spot',
+  },
+  {
+    name: 'Aquanotes Continuous', purpose: 'Pantau satu lokasi sepanjang hari.',
+    image: '/aquanotes-continuous.webp', alt: 'Panel Aquanotes Continuous dengan kabinet dan jendela indikator',
+    body: 'Pemantauan real-time 24/7 untuk hatchery, tambak intensif, dan sistem resirkulasi.',
+    points: ['Sensor kelas industri', 'Dashboard dan analitik kualitas air', 'Pemantauan tanpa harus terus berada di lokasi'],
+    price: 'Rp12 juta', id: 'continuous',
+  },
 ];
 
-function Chatbot() {
-  const [open, setOpen] = useState(false);
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<string[]>([]);
-  const questions = [
-    { title: 'Jenis budidaya Anda?', options: ['Udang / hatchery', 'Ikan air tawar', 'Lainnya'] },
-    { title: 'Cara monitoring yang dibutuhkan?', options: ['Cek berkala — SPOT', 'Real-time 24/7 — Continuous', 'Belum yakin'] },
-    { title: 'Pilih cara mulai.', options: ['Beli putus', 'Sewa', 'Grow Together / Enterprise'] },
-  ];
-  const result = useMemo(() => answers[1]?.includes('Continuous') ? packages[1] : answers[2]?.includes('Sewa') ? packages[2] : packages[0], [answers]);
-  if (!open) return <button className="chat-launcher" onClick={() => setOpen(true)} aria-label="Buka konsultasi Aquanotes"><Radio size={20} /> Konsultasi paket</button>;
-  return <aside className="chat-panel" aria-label="Konsultasi paket Aquanotes">
-    <div className="chat-head"><div><span className="eyebrow">AERASEA / GUIDE</span><strong>Pilih sistem yang sesuai</strong></div><button className="icon-button" onClick={() => setOpen(false)} aria-label="Tutup konsultasi"><X size={19} /></button></div>
-    {step < questions.length ? <div className="chat-content"><div className="progress"><span style={{ width: `${(step / questions.length) * 100}%` }} /></div><p className="chat-step">Langkah {step + 1} dari {questions.length}</p><h3>{questions[step].title}</h3><div className="chat-options">{questions[step].options.map(option => <button key={option} onClick={() => { setAnswers([...answers, option]); setStep(step + 1); }}>{option}<ChevronRight size={17} /></button>)}</div></div> : <div className="chat-content"><p className="eyebrow">REKOMENDASI AWAL</p><h3>{result.name}</h3><p>{result.body}</p><div className="recommendation"><Check size={17} /> Harga final dikonfirmasi tim sesuai konfigurasi, lokasi, dan layanan.</div><a className="button primary full" href={wa} target="_blank">Lanjut ke WhatsApp <ArrowUpRight size={17} /></a><button className="reset" onClick={() => { setStep(0); setAnswers([]); }}>Mulai ulang</button></div>}
-  </aside>;
-}
+const fieldwork = [
+  {
+    title: 'Pembenihan udang di Barru', image: '/instalasi-kolam-penetasan.webp', alt: 'Bak bundar fasilitas pembenihan udang',
+    body: 'Penerapan Aquanotes pada pembenihan udang skala rumah tangga melalui program PPUPIK.',
+    href: 'https://kabarika.id/kabar-unhas/2025/10/09/transformasi-digital-akuakultur-dosen-unhas-hadirkan-teknologi-aquanotes-bagi-pembenih-udang-di-barru',
+    link: 'Baca liputan',
+  },
+  {
+    title: 'Riset pemantauan kualitas air', image: '/instalasi-kolam-penetasan5.webp', alt: 'Pembudidaya bekerja di tepi kolam',
+    body: 'Publikasi JDISTIRA mendokumentasikan penerapan Aquanotes pada pembenihan udang.',
+    href: 'https://doi.org/10.58794/jdt.v5i2.1768', link: 'Baca publikasi',
+  },
+];
+
+const address = 'Jl. Keindahan 1, BTP Blok AA No.19, Kec. Tamalanrea, Kota Makassar 90245';
+const maps = 'https://www.google.com/maps/search/?api=1&query=Jl.+Keindahan+1,+BTP+Blok+AA+No.19,+Tamalanrea,+Makassar';
+const email = 'ptmediateknologicelebes@gmail.com';
 
 export default function Home() {
-  const [menu, setMenu] = useState(false);
-  const [cursor, setCursor] = useState({ x: 0, y: 0 });
-  useEffect(() => { const move = (event: MouseEvent) => setCursor({ x: event.clientX, y: event.clientY }); window.addEventListener('mousemove', move); return () => window.removeEventListener('mousemove', move); }, []);
-  return <main style={{ '--cursor-x': `${cursor.x}px`, '--cursor-y': `${cursor.y}px` } as React.CSSProperties}>
-    <div className="cursor-orb" aria-hidden="true" />
-    <nav className="nav"><a className="brand" href="#top"><span className="brand-mark"><img src="/mtc-logo.jpg" alt="MTC Group" /></span><span>Aerasea<small>PT Media Teknologi Celebes</small></span></a><div className={menu ? 'nav-links open' : 'nav-links'}><a href="#produk" onClick={() => setMenu(false)}>Produk</a><a href="#cara-kerja" onClick={() => setMenu(false)}>Cara kerja</a><a href="#paket" onClick={() => setMenu(false)}>Paket</a><a href="#kontak" onClick={() => setMenu(false)}>Kontak</a></div><a className="button nav-cta" href={wa} target="_blank">Konsultasi <ArrowUpRight size={16} /></a><button className="menu-button" onClick={() => setMenu(!menu)} aria-label="Buka menu">{menu ? <X /> : <Menu />}</button></nav>
-    <section className="hero" id="top"><div className="hero-copy"><p className="eyebrow">SMART AQUACULTURE MONITORING</p><h1>Budidaya lebih terukur, mulai dari air.</h1><p className="hero-lead">Aquanotes membantu pembudidaya memantau kualitas air dengan sensor modular, data yang mudah dibaca, dan pilihan sistem yang mengikuti kebutuhan lapangan.</p><div className="hero-actions"><a className="button primary" href="#paket">Lihat pilihan sistem <ArrowUpRight size={17} /></a><a className="text-link" href="#cara-kerja">Cara kerja Aquanotes <ChevronRight size={17} /></a></div><div className="hero-note"><ShieldCheck size={17} /> Sensor industrial grade · air tawar dan payau</div></div><div className="hero-visual"><div className="pond-photo" style={{ backgroundImage: "linear-gradient(145deg,#11111188,#11111110),url('/Pemantauan Tambak Udang Aerasea.png')" }} /><div className="telemetry"><div className="telemetry-top"><span>LIVE MONITORING / DEMO</span><span className="live-dot">● ONLINE</span></div><div className="telemetry-chart"><span className="chart-label">TREN KUALITAS AIR</span><svg viewBox="0 0 460 140" role="img" aria-label="Grafik tren kualitas air ilustrasi"><path d="M0 104 C35 92 50 106 76 80 S120 88 147 63 S186 75 214 42 S258 58 283 29 S322 40 347 19 S396 44 460 8" fill="none" stroke="currentColor" strokeWidth="3" /></svg></div><div className="telemetry-values">{[['pH','7.23'],['DO','6.45'],['SUHU','28.4°']].map(([key, value]) => <div key={key}><span>{key}</span><strong>{value}</strong><small>DALAM RENTANG</small></div>)}</div><span className="demo-label">DATA DEMO · BUKAN FEED LIVE</span></div></div></section>
-    <section className="signal-strip"><span>Dipakai untuk</span><strong>Air tawar</strong><i /> <strong>Air payau</strong><i /> <strong>Hatchery</strong><i /> <strong>Tambak intensif</strong></section>
-    <section className="section mechanism" id="cara-kerja"><div className="section-intro"><p className="eyebrow">DARI SENSOR KE AKSI</p><h2>Data yang bekerja di sekitar kolam.</h2><p>Aquanotes menyederhanakan alur monitoring: ambil data, pahami perubahan, lalu tentukan tindakan yang lebih cepat.</p></div><div className="flow"><div><span className="flow-icon"><Droplets /></span><small>01 / SENSOR</small><h3>Ambil</h3><p>Parameter kualitas air dikumpulkan sesuai kebutuhan budidaya.</p></div><div><span className="flow-icon"><Radio /></span><small>02 / PERANGKAT</small><h3>Catat</h3><p>Data tersusun rapi, portable atau kontinyu, tanpa log manual yang tercecer.</p></div><div><span className="flow-icon"><ArrowUpRight /></span><small>03 / AKSI</small><h3>Putuskan</h3><p>Dashboard dan analitik membantu membaca kondisi sebelum masalah membesar.</p></div></div></section>
-    <section className="section product-stage" id="produk"><div className="product-image"><img src="/Satu perangkat, banyak kolam.png" alt="Aquanotes portable monitoring system untuk banyak kolam" /></div><div className="aquanotes-copy"><div className="product-tag">PRODUCT / AQUANOTES</div><p className="eyebrow">AQUANOTES / TWO MODES</p><h2>Satu sistem. Dua cara memantau.</h2><p>Mulai dari pengukuran portable untuk banyak kolam sampai monitoring 24/7 untuk sistem yang membutuhkan respons lebih cepat.</p><div className="parameter-list">{parameters.map((parameter, index) => <span key={parameter}><b>0{index + 1}</b>{parameter}</span>)}</div></div><div className="mode-panel"><div className="mode-card"><span>SPOT</span><h3>Satu Aquanotes untuk multi kolam.</h3><p>Pengukuran portable, RFID/tag identitas kolam, dan rekap data ke smartphone.</p><a href="#paket">Lihat SPOT <ArrowUpRight size={16} /></a></div><div className="mode-card active"><span>CONTINUOUS</span><h3>Monitoring 24/7 untuk keputusan lebih cepat.</h3><p>Sensor industrial grade, dashboard, dan analitik untuk hatchery, RAS, tambak intensif, dan proyek industri.</p><a href="#paket">Lihat Continuous <ArrowUpRight size={16} /></a></div></div></section>
-    <section className="section packages" id="paket"><div className="section-heading"><div><p className="eyebrow">PILIH CARA MULAI</p><h2>Skema yang mengikuti ritme usaha.</h2></div><p>Harga indikatif. Konfigurasi sensor, lokasi, dan layanan dikonfirmasi bersama tim Aerasea.</p></div><div className="package-grid">{packages.map((item, index) => <article className={`package-card ${item.tone}`} key={item.name}><span className="package-index">0{index + 1}</span><h3>{item.name}</h3><p>{item.body}</p><div className="package-price">{item.price}<small>{item.unit}</small></div><ul>{item.points.map(point => <li key={point}><Check size={16} />{point}</li>)}</ul><a className="package-link" href={wa} target="_blank">Konsultasikan <ArrowUpRight size={16} /></a></article>)}</div></section>
-    <section className="section proof"><div className="proof-image" style={{ backgroundImage: "linear-gradient(0deg,#111111bb,transparent),url('/pemasangan-aquanotes.webp')" }}><div className="proof-caption">AQUANOTES / FIELD SYSTEM<br /><span>Smart aquaculture monitoring solutions</span></div></div><div className="proof-copy"><p className="eyebrow">DIBANGUN UNTUK LAPANGAN</p><h2>Reliable saat air berubah.</h2><p>Sensor industrial grade dengan desain modular untuk penggunaan air tawar dan payau. Aquanotes dirancang agar data lebih mudah masuk ke keputusan harian.</p><div className="specs"><div><strong>IP68</strong><span>Waterproof</span></div><div><strong>±0.3</strong><span>mg/L DO</span></div><div><strong>0.01</strong><span>mS/cm resolution</span></div></div></div></section>
-    <section className="section evidence" id="bukti"><div className="evidence-head"><p className="eyebrow">RISET & LAPANGAN</p><h2>Teknologi yang tumbuh dari konteks nyata.</h2><p>Aerasea dikembangkan bersama ekosistem riset dan mitra lapangan — dari Unhas sampai pembudidaya skala rumah tangga.</p></div><div className="evidence-list"><article><span>2025 / BARRU</span><h3>Hatchery Puncak Sinunggal</h3><p>Aquanotes diterapkan pada 10 peserta pembenihan udang skala rumah tangga dalam program PPUPIK.</p><a href="https://kabarika.id/kabar-unhas/2025/10/09/transformasi-digital-akuakultur-dosen-unhas-hadirkan-teknologi-aquanotes-bagi-pembenih-udang-di-barru" target="_blank">Baca sumber <ArrowUpRight size={15} /></a></article><article><span>PUBLICATION / JDISTIRA</span><h3>Data untuk produktivitas</h3><p>Penerapan Aquanotes pada pembenihan udang skala rumah tangga tercatat dalam publikasi dengan DOI `10.58794/jdt.v5i2.1768`.</p><a href="https://doi.org/10.58794/jdt.v5i2.1768" target="_blank">Lihat publikasi <ArrowUpRight size={15} /></a></article><article><span>RESEARCH / BLUE ECONOMY</span><h3>Beyond water quality</h3><p>FufuVision mengeksplorasi IoT dan Computer Vision untuk memantau kepadatan pakan alami.</p><a href="https://aisbluehub.com/explore-blue-ecosystem/aerasea-h2gdlihchb" target="_blank">Lihat profil <ArrowUpRight size={15} /></a></article></div></section>
-    <section className="section location" id="lokasi"><div className="map-copy"><p className="eyebrow">LOKASI OPERASIONAL</p><h2>Temui Aerasea di Makassar.</h2><p>Alamat terbaru pada brosur Aquanotes: Jl. Keindahan 1, BTP Blok AA No.19, Kec. Tamalanrea, Kota Makassar 90245.</p><a className="text-link" href="https://www.google.com/maps/search/?api=1&query=Jl.+Keindahan+1,+BTP+Blok+AA+No.19,+Tamalanrea,+Makassar" target="_blank">Buka Google Maps <ArrowUpRight size={17} /></a></div><div className="map-frame"><iframe title="Peta lokasi Aerasea di Tamalanrea Makassar" src="https://www.google.com/maps?q=Jl.+Keindahan+1,+BTP+Blok+AA+No.19,+Tamalanrea,+Makassar&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></section>
-    <section className="section contact" id="kontak"><div><p className="eyebrow">MULAI DENGAN KONDISI ANDA</p><h2>Setiap kolam punya cerita. Kita mulai dari datanya.</h2><p>Ceritakan skala, jenis air, dan cara monitoring yang Anda butuhkan. Tim Aerasea membantu memilih sistem yang masuk akal untuk langkah berikutnya.</p></div><div className="contact-actions"><a className="button primary" href={wa} target="_blank">Konsultasikan kebutuhan <ArrowUpRight size={17} /></a><a className="contact-line" href="mailto:ptmediateknologicelebes@gmail.com">ptmediateknologicelebes@gmail.com</a><a className="contact-line" href="tel:+6285179608280">+62 851-7960-8280</a><span className="contact-line"><MapPin size={16} /> Tamalanrea, Makassar</span></div></section>
-    <footer><a className="brand" href="#top"><span className="brand-mark"><img src="/mtc-logo.jpg" alt="MTC Group" /></span><span>Aerasea<small>PT Media Teknologi Celebes</small></span></a><span>Smart aquaculture monitoring solutions.</span><span>© 2026 PT Media Teknologi Celebes</span></footer><Chatbot />
-  </main>;
+  return (
+    <>
+      <a href="#main" className="skip-link">Lewati ke konten</a>
+      <SiteNavigation />
+      <main id="main" tabIndex={-1}>
+        <section className="hero" id="top" aria-labelledby="hero-title">
+          <div className="wrap hero-inner">
+            <div className="hero-copy">
+              <h1 id="hero-title">Pantau kualitas air.<br /><span>Kelola budidaya.</span></h1>
+              <p>Aquanotes membantu pembudidaya mengukur kondisi air, melihat perubahan, dan menentukan tindakan di kolam.</p>
+              <div className="actions">
+                <a className="button primary" href="#produk">Jelajahi Aquanotes <ArrowDown size={18} /></a>
+                <a className="button outline" href="#konsultasi">Konsultasi paket <ArrowUpRight size={18} /></a>
+              </div>
+              <div className="hero-context"><Droplets size={18} aria-hidden="true" /> Untuk budidaya air tawar dan payau</div>
+            </div>
+            <figure className="hero-photo">
+              <img className="scroll-image" src="/pemasangan-aquanotes3.webp" alt="Tim Aerasea melakukan pemasangan perangkat di tepi kolam" fetchPriority="high" width="1280" height="720" />
+              <figcaption><MapPin size={17} aria-hidden="true" /> Pemasangan Aquanotes di lapangan</figcaption>
+            </figure>
+          </div>
+        </section>
+        <div className="parameter-band">
+          <div className="wrap parameters">
+            <strong>Parameter pemantauan</strong>
+            <ul aria-label="Parameter pemantauan Aquanotes">
+              {['pH', 'Oksigen terlarut (DO)', 'Suhu', 'Salinitas', 'EC/TDS', 'Amonia'].map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <section className="section wrap" id="produk">
+          <div className="section-header">
+            <h2>Dua cara memantau kualitas air.</h2>
+            <p>Pilih pengukuran portabel untuk berpindah kolam atau pasang sistem untuk melihat perubahan kualitas air sepanjang hari.</p>
+          </div>
+          <div className="product-grid">
+            {modes.map(mode => (
+              <article className="product" id={mode.id} key={mode.id}>
+                {mode.id === 'spot' ? <SpotDetails /> : (
+                  <figure className="product-stage continuous"><img src={mode.image} alt={mode.alt} loading="lazy" /></figure>
+                )}
+                <div className="product-details">
+                  <h3>{mode.name}</h3>
+                  <p className="product-purpose">{mode.purpose}</p>
+                  <p>{mode.body}</p>
+                  <ul className="check-list">{mode.points.map(point => <li key={point}><Check size={17} aria-hidden="true" /> {point}</li>)}</ul>
+                  <a className="text-link" href="#paket">Lihat harga dan skema <ArrowRight size={17} /></a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <a className="button outline brochure" href="/brosur-aquanotes.pdf" download><Download size={18} aria-hidden="true" /> Unduh brosur Aquanotes (PDF)</a>
+        </section>
+
+        <section className="workflow" id="cara-kerja">
+          <div className="wrap workflow-inner">
+            <div className="workflow-text">
+              <h2>Dari sensor ke keputusan di kolam.</h2>
+              <p>Sensor modular memungkinkan Anda memilih parameter sesuai kebutuhan budidaya.</p>
+              <ol className="workflow-steps">
+                <li><Droplets aria-hidden="true" /><div><h3>Ukur kondisi air</h3><p>Sensor mengukur parameter pada konfigurasi perangkat Anda.</p></div></li>
+                <li><Smartphone aria-hidden="true" /><div><h3>Baca data di aplikasi</h3><p>Lihat rekap pengukuran SPOT atau tren pemantauan Continuous.</p></div></li>
+                <li><Radio aria-hidden="true" /><div><h3>Tentukan tindakan</h3><p>Gunakan perubahan data untuk memutuskan kapan kolam perlu diperiksa.</p></div></li>
+              </ol>
+            </div>
+            <figure className="app-preview">
+              <img className="pond-backdrop scroll-image" src="/aquaculture-ponds.webp" alt="" width="1280" height="800" loading="lazy" />
+              <div className="screens">
+                <img src="/app2.webp" alt="Tampilan dashboard aplikasi Aquanotes" loading="lazy" width="945" height="2048" />
+                <img src="/app1.webp" alt="Tampilan tren kualitas air di aplikasi Aquanotes" loading="lazy" width="945" height="2048" />
+              </div>
+              <figcaption>Tampilan aplikasi Aquanotes</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section className="section wrap" id="paket">
+          <div className="section-header"><h2>Beli, sewa, atau bermitra.</h2><p>Harga indikatif dari brosur. Tim Aerasea mengonfirmasi harga sesuai konfigurasi sensor, lokasi, dan layanan.</p></div>
+          <div className="plans">
+            <article><h3>Beli perangkat</h3><p>Untuk penggunaan rutin sesuai jadwal budidaya Anda.</p><dl>{modes.map(mode => <div key={mode.id}><dt>{mode.name}</dt><dd>Mulai {mode.price}/unit</dd></div>)}</dl></article>
+            <article><h3>Sewa perangkat</h3><p>Untuk kebutuhan sementara atau mencoba sistem di lokasi.</p><dl><div><dt>Harian</dt><dd>Mulai Rp350 ribu/hari</dd></div><div><dt>Mingguan</dt><dd>Mulai Rp1,25 juta/minggu</dd></div><div><dt>Bulanan</dt><dd>Mulai Rp4,5 juta/bulan</dd></div></dl></article>
+            <article><h3>Kemitraan</h3><p>Untuk pilot project, program Grow Together, atau kebutuhan institusi dan industri.</p><p className="quote">Penawaran sesuai proyek</p></article>
+          </div>
+          <div className="plans-action"><a href="#konsultasi" className="button primary">Cari paket yang sesuai <ArrowRight size={18} /></a></div>
+        </section>
+
+        <section className="field-section" id="lapangan">
+          <div className="section wrap" id="bukti">
+            <div className="section-header"><h2>Aquanotes di lapangan.</h2><p>Dokumentasi penerapan dan publikasi riset budidaya.</p></div>
+            <ProfileFilm />
+            <div className="field-grid">
+              {fieldwork.map(item => <article key={item.title}>
+                <div className="field-image"><img className="scroll-image" src={item.image} alt={item.alt} loading="lazy" /></div>
+                <div><h3>{item.title}</h3><p>{item.body}</p><a className="text-link" href={item.href} target="_blank" rel="noreferrer">{item.link} <ArrowUpRight size={17} /></a></div>
+              </article>)}
+              <article>
+                <div className="field-image"><img className="scroll-image" src="/panen.webp" alt="Pembudidaya bekerja di sisi bak saat panen" loading="lazy" /></div>
+                <div><h3>Panen di tambak</h3><p>Dokumentasi kegiatan pembudidaya saat panen.</p></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="section wrap company" id="tentang">
+          <div>
+            <h2>Tentang Aerasea.</h2>
+            <p className="company-intro">Aerasea adalah merek operasional PT Media Teknologi Celebes. Berbasis di Makassar, kami mengembangkan perangkat dan aplikasi pemantauan untuk pembudidaya.</p>
+          </div>
+          <figure className="founder"><img src="/abdul-salam.webp" alt="Abdul Salam Achmad berdiri di lokasi tambak" loading="lazy" width="720" height="1280" /><figcaption><strong>Abdul Salam Achmad</strong><span>Direktur PT Media Teknologi Celebes</span></figcaption></figure>
+        </section>
+
+        <section className="consult-section" id="konsultasi">
+          <div className="wrap consult-layout">
+            <div><h2>Temukan sistem untuk kolam Anda.</h2><p>Jawab tiga pertanyaan singkat. Bawa rekomendasi awal dan jawaban Anda ke percakapan WhatsApp dengan tim Aerasea.</p><a className="text-link" href={contactWhatsApp()} target="_blank" rel="noreferrer">Langsung ke WhatsApp <ArrowUpRight size={17} /></a></div>
+            <Consultation />
+          </div>
+        </section>
+
+        <section className="section wrap contact" id="kontak">
+          <div id="lokasi">
+            <h2>Hubungi Aerasea.</h2>
+            <address><a href="tel:+6285179608280">+62 851-7960-8280</a><a href={`mailto:${email}`}>{email}</a><p>{address}</p></address>
+            <a className="text-link" href={maps} target="_blank" rel="noreferrer">Buka Google Maps <ArrowUpRight size={17} /></a>
+          </div>
+          <iframe title="Peta lokasi Aerasea di Tamalanrea, Makassar" src="https://www.google.com/maps?q=Jl.+Keindahan+1,+BTP+Blok+AA+No.19,+Tamalanrea,+Makassar&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        </section>
+      </main>
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <a href="#top" className="brand"><img src="/aerasealogo.png" alt="Aerasea" width="109" height="41" /><span>PT Media Teknologi Celebes</span></a>
+          <a className="text-link" href="https://www.instagram.com/aerasea.epi/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={16} /></a>
+          <small>© 2026 PT Media Teknologi Celebes</small>
+        </div>
+      </footer>
+    </>
+  );
 }

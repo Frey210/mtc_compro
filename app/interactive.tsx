@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Cable, Menu, Play, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Cable, Menu, X } from 'lucide-react';
 import { contactWhatsApp } from './contact';
 
 const links = [
   ['Produk', '#produk'], ['Cara kerja', '#cara-kerja'], ['Paket', '#paket'],
-  ['Lapangan', '#lapangan'], ['Tentang', '#tentang'], ['Kontak', '#kontak'],
+  ['Berita', '#berita'], ['Tentang', '#tentang'], ['Kontak', '#kontak'],
 ];
 
 export function SiteNavigation() {
@@ -120,35 +120,5 @@ export function SpotDetails() {
         ))}
       </div>
     </div>
-  );
-}
-
-const profileVideo = 'https://www.youtube.com/watch?v=GRPvaVCinvk';
-
-export function ProfileFilm() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [playing, setPlaying] = useState(false);
-
-  return (
-    <>
-      <div className="film-banner">
-        <img className="scroll-image" src="/tambak-barru.webp" alt="" width="1280" height="720" loading="lazy" />
-        <div className="film-copy">
-          <h3>Video profil Aquanotes</h3>
-          <button className="button film-play" type="button" aria-haspopup="dialog" onClick={() => {
-            dialog.current?.showModal();
-            setPlaying(true);
-          }}><Play size={17} aria-hidden="true" /> Putar video profil</button>
-        </div>
-      </div>
-      <dialog className="film-dialog" ref={dialog} aria-labelledby="film-heading" onClose={() => setPlaying(false)}>
-        <header>
-          <h3 id="film-heading">Video profil Aquanotes</h3>
-          <button type="button" className="menu-button film-close" aria-label="Tutup video" onClick={() => dialog.current?.close()}><X aria-hidden="true" /></button>
-        </header>
-        {playing && <iframe title="Video profil Aquanotes di YouTube" src="https://www.youtube-nocookie.com/embed/GRPvaVCinvk?autoplay=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />}
-        <a className="text-link film-external" href={profileVideo} target="_blank" rel="noreferrer">Buka di YouTube <ArrowUpRight size={17} aria-hidden="true" /></a>
-      </dialog>
-    </>
   );
 }

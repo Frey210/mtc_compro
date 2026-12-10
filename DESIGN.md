@@ -41,7 +41,7 @@ Foto pemasangan membuka halaman. Lanjutkan dengan parameter, perbandingan SPOT d
 
 ## Colors
 
-Gunakan brosur Aquanotes sebagai sumber warna. Biru utama menandai aksi dan tautan. Biru tua menampung parameter, alur pemantauan, dan konsultasi. Sian dan amber menandai detail visual. Ikuti token yang dipakai di `app/globals.css`.
+Gunakan brosur Aquanotes sebagai sumber warna. Biru utama menandai aksi dan tautan. Biru tua membingkai foto pembuka, alur pemantauan, pemutar video, dan konsultasi. Latar biru muda memisahkan parameter dari bagian pembuka. Sian dan amber menandai detail visual. Ikuti token yang dipakai di `app/globals.css`.
 
 ## Typography
 
@@ -55,7 +55,9 @@ Lebar konten maksimal 1248 px dengan gutter fluida mulai 20 px. Perbandingan pro
 
 Aksi utama berbentuk tombol biru. Tautan sekunder memakai ikon serta perubahan warna latar saat hover dan fokus. Unduhan brosur memakai tombol berbingkai.
 
-Foto bergerak sedikit mengikuti scroll saat masuk ke viewport. Pergantian foto SPOT memakai transisi singkat. Tampilan statis tersedia saat pengguna mengaktifkan pengurangan gerak. Video profil dimuat ketika pengunjung memilih putar.
+Foto bergerak sedikit mengikuti scroll saat masuk ke viewport. Pergantian foto SPOT memakai transisi singkat. Dokumentasi lapangan tampil selebar layar sebagai video HTML5 dari foto Aerasea. Putar tanpa suara saat masuk viewport dan jeda saat keluar layar. Saat pengurangan gerak aktif, tampilkan foto tambak dengan kontrol putar.
+
+Berita dan riset memakai tata letak editorial dengan satu liputan utama dan deretan judul sumber. Cantumkan tanggal jika tersedia. Judul dan gambar membuka sumber asli.
 
 Konsultasi ditampilkan di halaman dan dapat dijalankan dengan keyboard. Tampilkan langkah, opsi kembali, rekomendasi awal, dan aksi WhatsApp. Harga berasal dari tabel brosur dengan keterangan konfirmasi tim. Selalu gunakan isi dokumentasi yang dapat ditelusuri.
 

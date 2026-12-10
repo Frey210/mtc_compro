@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Download, Droplets, MapPin, Radio, Smartphone } from 'lucide-react';
-import { SiteNavigation, Consultation, ProfileFilm, SpotDetails } from './interactive';
+import { SiteNavigation, Consultation, SpotDetails } from './interactive';
+import { ProfileFilm } from './profile-film';
 import { contactWhatsApp } from './contact';
 
 const modes = [
@@ -18,19 +19,50 @@ const modes = [
   },
 ];
 
-const fieldwork = [
+const news = [
   {
-    title: 'Pembenihan udang di Barru', image: '/instalasi-kolam-penetasan.webp', alt: 'Bak bundar fasilitas pembenihan udang',
-    body: 'Penerapan Aquanotes pada pembenihan udang skala rumah tangga melalui program PPUPIK.',
+    title: 'Aquanotes untuk pembenih udang di Barru', image: '/instalasi-kolam-penetasan.webp',
+    summary: 'Tim Unhas memperkenalkan pemantauan kualitas air digital kepada pembenih udang skala rumah tangga di Barru.',
     href: 'https://kabarika.id/kabar-unhas/2025/10/09/transformasi-digital-akuakultur-dosen-unhas-hadirkan-teknologi-aquanotes-bagi-pembenih-udang-di-barru',
-    link: 'Baca liputan',
+    source: 'Kabarika', date: '2025-10-09', published: '9 Okt 2025',
   },
   {
-    title: 'Riset pemantauan kualitas air', image: '/instalasi-kolam-penetasan5.webp', alt: 'Pembudidaya bekerja di tepi kolam',
-    body: 'Publikasi JDISTIRA mendokumentasikan penerapan Aquanotes pada pembenihan udang.',
-    href: 'https://doi.org/10.58794/jdt.v5i2.1768', link: 'Baca publikasi',
+    title: 'Studi penerapan Aquanotes pada pembenihan rumah tangga', image: '/instalasi-kolam-penetasan5.webp',
+    href: 'https://rumahjurnal.or.id/index.php/JUDISTIRA/article/view/1768',
+    source: 'JDISTIRA', date: '2025', published: '2025',
+  },
+  {
+    title: 'Tanah Bumbu disiapkan untuk uji lapangan Aquanotes', image: '/site-kalimantan-selatan.webp',
+    href: 'https://trg.unhas.ac.id/shrimpfarming/2025/11/06/new-aquanotes-system-to-revolutionize-aquaculture-with-key-field-testing-in-tanah-bumbu',
+    source: 'TRG Unhas', date: '2025-11-06', published: '6 Nov 2025',
+  },
+  {
+    title: 'Unhas mengulas skema sewa Aquanotes di Kendari', image: '/aquanotes-spot.webp',
+    href: 'https://trg.unhas.ac.id/shrimpfarming/2025/11/06/aquanotes-smart-system-pioneers-flexible-rental-model-to-boost-aquaculture-in-kendari/',
+    source: 'TRG Unhas', date: '2025-11-06', published: '6 Nov 2025',
+  },
+  {
+    title: 'Aerasea menerima pendanaan RIIM Startup 2025–2026', image: '/pameran-inovasi-brin.webp',
+    href: 'https://ibt-stp.unhas.ac.id/2025/10/16/startup-direktorat-ibt-stp-unhas-raih-pendanaan-brin-x-lpdp-dalam-program-riim-startup-2025/3/',
+    source: 'IBT-STP Unhas', date: '2025-10-16', published: '16 Okt 2025',
+  },
+  {
+    title: 'SEARCA menyoroti Aquanotes untuk budidaya udang', image: '/aquaculture-ponds.webp',
+    href: 'https://www.searca.org/innovator-triumphs',
+    source: 'SEARCA',
+  },
+  {
+    title: 'Dokumentasi Aquanotes di Coastal Edufarm Park, Jeneponto', image: '/pemasangan-aquanotes3.webp',
+    href: 'https://www.youtube.com/shorts/RFZzI-gaK-Y',
+    source: 'PT Media Teknologi Celebes · Video',
+  },
+  {
+    title: 'Video profil Aquanotes', image: '/tambak-barru.webp',
+    href: 'https://www.youtube.com/watch?v=GRPvaVCinvk',
+    source: 'YouTube · Video',
   },
 ];
+const [leadNews, ...otherNews] = news;
 
 const address = 'Jl. Keindahan 1, BTP Blok AA No.19, Kec. Tamalanrea, Kota Makassar 90245';
 const maps = 'https://www.google.com/maps/search/?api=1&query=Jl.+Keindahan+1,+BTP+Blok+AA+No.19,+Tamalanrea,+Makassar';
@@ -125,18 +157,34 @@ export default function Home() {
         </section>
 
         <section className="field-section" id="lapangan">
+          <ProfileFilm />
           <div className="section wrap" id="bukti">
-            <div className="section-header"><h2>Aquanotes di lapangan.</h2><p>Dokumentasi penerapan dan publikasi riset budidaya.</p></div>
-            <ProfileFilm />
-            <div className="field-grid">
-              {fieldwork.map(item => <article key={item.title}>
-                <div className="field-image"><img className="scroll-image" src={item.image} alt={item.alt} loading="lazy" /></div>
-                <div><h3>{item.title}</h3><p>{item.body}</p><a className="text-link" href={item.href} target="_blank" rel="noreferrer">{item.link} <ArrowUpRight size={17} /></a></div>
-              </article>)}
-              <article>
-                <div className="field-image"><img className="scroll-image" src="/panen.webp" alt="Pembudidaya bekerja di sisi bak saat panen" loading="lazy" /></div>
-                <div><h3>Panen di tambak</h3><p>Dokumentasi kegiatan pembudidaya saat panen.</p></div>
+            <h2 className="news-heading" id="berita">Berita &amp; riset.</h2>
+            <div className="news-layout">
+              <article className="news-lead">
+                <a href={leadNews.href} target="_blank" rel="noreferrer">
+                  <div className="news-image"><img className="scroll-image" src={leadNews.image} alt="Bak bundar di fasilitas pembenihan udang" loading="lazy" /></div>
+                  <div className="news-meta">{leadNews.source} <time dateTime={leadNews.date}>{leadNews.published}</time></div>
+                  <h3>{leadNews.title} <ArrowUpRight size={23} aria-hidden="true" /></h3>
+                  <p>{leadNews.summary}</p>
+                </a>
               </article>
+              <ul className="news-list">
+                {otherNews.map(item => (
+                  <li key={item.href}>
+                    <article>
+                      <a href={item.href} target="_blank" rel="noreferrer">
+                        <img className="news-thumbnail" src={item.image} alt="" loading="lazy" />
+                        <div>
+                          <div className="news-meta">{item.source} {item.published && <time dateTime={item.date}>{item.published}</time>}</div>
+                          <h3>{item.title}</h3>
+                        </div>
+                        <ArrowUpRight size={19} aria-hidden="true" />
+                      </a>
+                    </article>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>

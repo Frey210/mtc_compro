@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Cable, Menu, X } from 'lucide-reac
 import { contactWhatsApp } from './contact';
 
 const links = [
-  ['Produk', '#produk'], ['Cara kerja', '#cara-kerja'], ['Paket', '#paket'],
+  ['Produk', '#produk'], ['Cara kerja', '#cara-kerja'], ['Dashboard', '#dashboard'], ['Paket', '#paket'],
   ['Berita', '#berita'], ['Tentang', '#tentang'], ['Kontak', '#kontak'],
 ];
 

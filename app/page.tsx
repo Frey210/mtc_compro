@@ -146,6 +146,19 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="dashboard-section" id="dashboard" aria-labelledby="dashboard-heading">
+          <div className="wrap dashboard-inner">
+            <div>
+              <h2 id="dashboard-heading">Dashboard Aquanotes.</h2>
+              <p>Pantau perangkat dan kualitas air kolam dari dashboard web Aquanotes.</p>
+            </div>
+            <div className="actions">
+              <a className="button primary" href="https://aquanotes.farlabs.my.id/login">Masuk ke dashboard <ArrowUpRight size={17} aria-hidden="true" /></a>
+              <a className="button outline" href="https://aquanotes.farlabs.my.id/register">Buat akun <ArrowUpRight size={17} aria-hidden="true" /></a>
+            </div>
+          </div>
+        </section>
+
         <section className="section wrap" id="paket">
           <div className="section-header"><h2>Beli, sewa, atau bermitra.</h2><p>Harga indikatif dari brosur. Tim Aerasea mengonfirmasi harga sesuai konfigurasi sensor, lokasi, dan layanan.</p></div>
           <div className="plans">

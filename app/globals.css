@@ -136,6 +136,11 @@ svg { flex: 0 0 auto; vertical-align: middle; }
 .workflow-steps svg { color: var(--cyan); margin-top: 2px; }
 .workflow-steps h3 { font-size: 18px; letter-spacing: -.02em; margin-bottom: 5px; }
 .workflow-steps p { font-size: 14px; }
+
+.dashboard-section { background: var(--wash); border-bottom: 1px solid var(--line); }
+.dashboard-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px 32px; padding-block: clamp(32px, 5vw, 64px); }
+.dashboard-inner h2 { font-size: clamp(30px, 3.5vw, 48px); }
+.dashboard-inner p { margin-top: 9px; max-width: 51ch; }
 .app-preview { position: relative; isolation: isolate; justify-self: stretch; overflow: clip; border: 1px solid #567cb2; border-radius: var(--radius); padding: clamp(18px, 3vw, 38px) 15px 16px; }
 .pond-backdrop { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 .app-preview::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(155deg,#0b235f5e,#0b235fe0); }

@@ -37,11 +37,11 @@ components:
 
 # Overview
 
-Foto pemasangan membuka halaman. Lanjutkan dengan parameter, perbandingan SPOT dan Continuous, alur kerja beserta tampilan aplikasi, harga, dokumentasi, profil, konsultasi, dan kontak. Perbandingan SPOT memakai foto perangkat serta probe dan kabel dari materi Aerasea.
+Foto lapangan berganti di sisi kanan hero. Teks dan aksi utama tetap di bidang biru tua. Parameter pemantauan berada dalam satu panel di bawah hero, dengan ikon dan nama lengkap tiap parameter. Lanjutkan dengan perbandingan SPOT dan Continuous, alur kerja beserta tampilan aplikasi, harga, dokumentasi, profil, konsultasi, dan kontak.
 
 ## Colors
 
-Gunakan brosur Aquanotes sebagai sumber warna. Biru utama menandai aksi dan tautan. Biru tua membingkai foto pembuka, alur pemantauan, pemutar video, dan konsultasi. Latar biru muda memisahkan parameter dari bagian pembuka. Sian dan amber menandai detail visual. Ikuti token yang dipakai di `app/globals.css`.
+Gunakan brosur Aquanotes sebagai sumber warna. Biru utama menandai aksi dan tautan. Biru tua membingkai foto pembuka, panel parameter, alur pemantauan, pemutar video, dan konsultasi. Sian dan amber menandai detail visual. Ikuti token yang dipakai di `app/globals.css`.
 
 ## Typography
 

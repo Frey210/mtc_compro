@@ -1,6 +1,7 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Download, Droplets, MapPin, Radio, Smartphone } from 'lucide-react';
+import { Activity, ArrowDown, ArrowRight, ArrowUpRight, Check, Download, Droplets, FlaskConical, Radio, Smartphone, TestTubeDiagonal, Thermometer, Waves, Wind } from 'lucide-react';
 import { SiteNavigation, Consultation, SpotDetails } from './interactive';
 import { ProfileFilm } from './profile-film';
+import { HeroSlideshow } from './hero-slideshow';
 import { contactWhatsApp } from './contact';
 
 const modes = [
@@ -67,6 +68,14 @@ const [leadNews, ...otherNews] = news;
 const address = 'Jl. Keindahan 1, BTP Blok AA No.19, Kec. Tamalanrea, Kota Makassar 90245';
 const maps = 'https://www.google.com/maps/search/?api=1&query=Jl.+Keindahan+1,+BTP+Blok+AA+No.19,+Tamalanrea,+Makassar';
 const email = 'ptmediateknologicelebes@gmail.com';
+const waterParameters = [
+  { label: 'pH', Icon: FlaskConical },
+  { label: 'Oksigen terlarut (DO)', Icon: Wind },
+  { label: 'Suhu', Icon: Thermometer },
+  { label: 'Salinitas', Icon: Waves },
+  { label: 'EC/TDS', Icon: Activity },
+  { label: 'Amonia', Icon: TestTubeDiagonal },
+];
 
 export default function Home() {
   return (
@@ -75,30 +84,27 @@ export default function Home() {
       <SiteNavigation />
       <main id="main" tabIndex={-1}>
         <section className="hero" id="top" aria-labelledby="hero-title">
-          <div className="wrap hero-inner">
-            <div className="hero-copy">
-              <h1 id="hero-title">Pantau kualitas air.<br /><span>Kelola budidaya.</span></h1>
-              <p>Aquanotes membantu pembudidaya mengukur kondisi air, melihat perubahan, dan menentukan tindakan di kolam.</p>
-              <div className="actions">
-                <a className="button primary" href="#produk">Jelajahi Aquanotes <ArrowDown size={18} /></a>
-                <a className="button outline" href="#konsultasi">Konsultasi paket <ArrowUpRight size={18} /></a>
+          <div className="hero-stage">
+            <div className="wrap hero-inner">
+              <div className="hero-copy">
+                <h1 id="hero-title">Pantau kualitas air.<br /><span>Kelola budidaya.</span></h1>
+                <p>Aquanotes membantu pembudidaya mengukur kondisi air, melihat perubahan, dan menentukan tindakan di kolam.</p>
+                <div className="actions">
+                  <a className="button primary" href="#produk">Jelajahi Aquanotes <ArrowDown size={18} /></a>
+                  <a className="button outline" href="#konsultasi">Konsultasi paket <ArrowUpRight size={18} /></a>
+                </div>
+                <div className="hero-context"><Droplets size={18} aria-hidden="true" /> Untuk budidaya air tawar dan payau</div>
               </div>
-              <div className="hero-context"><Droplets size={18} aria-hidden="true" /> Untuk budidaya air tawar dan payau</div>
             </div>
-            <figure className="hero-photo">
-              <img className="scroll-image" src="/pemasangan-aquanotes3.webp" alt="Tim Aerasea melakukan pemasangan perangkat di tepi kolam" fetchPriority="high" width="1280" height="720" />
-              <figcaption><MapPin size={17} aria-hidden="true" /> Pemasangan Aquanotes di lapangan</figcaption>
-            </figure>
+            <HeroSlideshow />
           </div>
-        </section>
-        <div className="parameter-band">
-          <div className="wrap parameters">
-            <strong>Parameter pemantauan</strong>
-            <ul aria-label="Parameter pemantauan Aquanotes">
-              {['pH', 'Oksigen terlarut (DO)', 'Suhu', 'Salinitas', 'EC/TDS', 'Amonia'].map(item => <li key={item}>{item}</li>)}
+          <div className="wrap hero-parameters">
+            <p id="parameters-heading"><Radio size={20} aria-hidden="true" /> Parameter pemantauan</p>
+            <ul aria-labelledby="parameters-heading">
+              {waterParameters.map(({ label, Icon }) => <li key={label}><Icon size={18} aria-hidden="true" /> {label}</li>)}
             </ul>
           </div>
-        </div>
+        </section>
 
         <section className="section wrap" id="produk">
           <div className="section-header">

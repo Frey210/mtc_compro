@@ -69,12 +69,12 @@ const address = 'Jl. Keindahan 1, BTP Blok AA No.19, Kec. Tamalanrea, Kota Makas
 const maps = 'https://www.google.com/maps/search/?api=1&query=Jl.+Keindahan+1,+BTP+Blok+AA+No.19,+Tamalanrea,+Makassar';
 const email = 'ptmediateknologicelebes@gmail.com';
 const waterParameters = [
-  { label: 'pH', Icon: FlaskConical },
-  { label: 'Oksigen terlarut (DO)', Icon: Wind },
-  { label: 'Suhu', Icon: Thermometer },
-  { label: 'Salinitas', Icon: Waves },
-  { label: 'EC/TDS', Icon: Activity },
-  { label: 'Amonia', Icon: TestTubeDiagonal },
+  { label: 'pH', Icon: FlaskConical, description: 'Tingkat keasaman atau kebasaan air kolam.' },
+  { label: 'Oksigen terlarut (DO)', Icon: Wind, description: 'Kadar oksigen di dalam air yang tersedia untuk ikan dan udang.' },
+  { label: 'Suhu', Icon: Thermometer, description: 'Temperatur air yang memengaruhi aktivitas biota dan kelarutan oksigen.' },
+  { label: 'Salinitas', Icon: Waves, description: 'Kadar garam terlarut di air kolam.' },
+  { label: 'EC/TDS', Icon: Activity, description: 'Konduktivitas listrik (EC) dan total padatan terlarut (TDS) dalam air.' },
+  { label: 'Amonia', Icon: TestTubeDiagonal, description: 'Kadar amonia yang dapat meningkat akibat sisa pakan dan limbah budidaya.' },
 ];
 
 export default function Home() {
@@ -97,12 +97,6 @@ export default function Home() {
               </div>
             </div>
             <HeroSlideshow />
-          </div>
-          <div className="wrap hero-parameters">
-            <p id="parameters-heading"><Radio size={20} aria-hidden="true" /> Parameter pemantauan</p>
-            <ul aria-labelledby="parameters-heading">
-              {waterParameters.map(({ label, Icon }) => <li key={label}><Icon size={18} aria-hidden="true" /> {label}</li>)}
-            </ul>
           </div>
         </section>
 
@@ -128,6 +122,23 @@ export default function Home() {
             ))}
           </div>
           <a className="button outline brochure" href="/brosur-aquanotes.pdf" download><Download size={18} aria-hidden="true" /> Unduh brosur Aquanotes (PDF)</a>
+        </section>
+
+        <section className="water-section" id="parameter" aria-labelledby="parameter-heading">
+          <div className="section wrap water-layout">
+            <div className="water-intro">
+              <h2 id="parameter-heading">Parameter kualitas air</h2>
+              <p>Aquanotes mendukung enam parameter. Konfigurasi sensor disesuaikan dengan kebutuhan budidaya Anda.</p>
+            </div>
+            <dl className="water-parameters">
+              {waterParameters.map(({ label, Icon, description }) => (
+                <div key={label}>
+                  <dt><Icon size={22} aria-hidden="true" />{label}</dt>
+                  <dd>{description}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         <section className="workflow" id="cara-kerja">

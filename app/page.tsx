@@ -185,7 +185,7 @@ export default function Home() {
         </section>
 
         <section className="section wrap" id="paket">
-          <div className="section-header"><h2>Beli, sewa, atau bermitra.</h2><p>Harga indikatif dari brosur. Tim Aerasea mengonfirmasi harga sesuai konfigurasi sensor, lokasi, dan layanan.</p></div>
+          <div className="section-header"><h2>Beli, sewa, atau bermitra.</h2></div>
           <div className="plans">
             <article><h3>Beli perangkat</h3><p>Untuk penggunaan rutin sesuai jadwal budidaya Anda.</p><dl>{modes.map(mode => <div key={mode.id}><dt>{mode.name}</dt><dd>Mulai {mode.price}/unit</dd></div>)}</dl></article>
             <article><h3>Sewa perangkat</h3><p>Untuk kebutuhan sementara atau mencoba sistem di lokasi.</p><dl><div><dt>Harian</dt><dd>Mulai Rp350 ribu/hari</dd></div><div><dt>Mingguan</dt><dd>Mulai Rp1,25 juta/minggu</dd></div><div><dt>Bulanan</dt><dd>Mulai Rp4,5 juta/bulan</dd></div></dl></article>

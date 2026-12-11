@@ -1,0 +1,29 @@
+# Dependencies and build output
+/node_modules/
+/.next/
+/out/
+/coverage/
+*.tsbuildinfo
+*.log
+
+# Local environment
+/.env*
+!/.env.example
+/.vercel/
+
+# Local agent tooling and research output
+/.agents/
+/.claude/
+/agent/
+/skills-lock.json
+/.playwright-cli/
+/.tavily/
+/.firecrawl/*
+!/.firecrawl/brosur-aquanotes.md
+/.impeccable/*
+!/.impeccable/design.json
+
+# Working design drafts and source media
+/design-system/
+/other-resource/*
+!/other-resource/A4_Brosur Terbaru Aquanotes.pdf

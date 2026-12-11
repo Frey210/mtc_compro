@@ -53,7 +53,7 @@ Use names exactly: `PT Media Teknologi Celebes`, `Aerasea`, `Aquanotes`, `FufuVi
 - `RESEARCH.md`: source-backed company research and caveats.
 - `gambaran-kasar.txt`: user brief and initial references.
 - `.tavily/` and `.firecrawl/`: extracted source records; do not expose secrets.
-- `design-system/pt-media-teknologi-celebes-aerasea/MASTER.md`: initial design-system draft, not final authority.
+- `DESIGN.md`: design system for the company profile.
 - Verified/public evidence includes SAPA Inkubator, IBT-STP Unhas, TRG Unhas, Kabarika, JDISTIRA DOI `10.58794/jdt.v5i2.1768`, AIS Blue Hub, BISA, Dealroom, LinkedIn, Instagram, and YouTube records listed in `RESEARCH.md`.
 - Gemini share links are inaccessible behind sign-in. Prior attached image is unavailable except for supplied phone/email text.
 - Current brochure: `other-resource/A4_Brosur Terbaru Aquanotes.pdf`; extracted source copy in `.firecrawl/brosur-aquanotes.md`; rendered previews `public/aquanotes-brosur-1.png` and `public/aquanotes-brosur-2.png`. Brochure address: `Jl. Keindahan 1, BTP Blok AA No.19, Kec. Tamalanrea, Kota Makassar 90245`. No approved logo file is present outside brochure.
